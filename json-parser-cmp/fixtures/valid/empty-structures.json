@@ -1,0 +1,5 @@
+{
+  "empty_object": {},
+  "empty_array": [],
+  "nested_empty": {"a": {}, "b": [], "c": {"d": []}}
+}

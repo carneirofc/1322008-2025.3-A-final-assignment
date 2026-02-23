@@ -1,0 +1,15 @@
+{
+  "zero": 0,
+  "integer": 42,
+  "negative": -17,
+  "decimal": 3.14159,
+  "negative_decimal": -0.001,
+  "exponent": 1e10,
+  "exponent_upper": 2E5,
+  "exponent_positive": 1e+2,
+  "exponent_negative": 5e-3,
+  "complex_exponent": -6.022e+23,
+  "small_exponent": 1.23456789e-10,
+  "max_safe": 9007199254740991,
+  "neg_zero": -0
+}

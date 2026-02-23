@@ -1,0 +1,10 @@
+{
+  "quote": "He said \"hello\"",
+  "backslash": "C:\\Users\\test",
+  "newline": "line1\nline2",
+  "tab": "col1\tcol2",
+  "unicode": "\u00e9\u00e0\u00fc\u00f1",
+  "slash": "a/b/c",
+  "mixed": "line1\nline2\ttab \"quoted\" back\\slash",
+  "controls": "\b\f\r"
+}
