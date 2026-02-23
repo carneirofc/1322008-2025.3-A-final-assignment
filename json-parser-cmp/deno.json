@@ -1,19 +1,14 @@
 {
   "tasks": {
     "dev": "deno run --watch main.ts",
-    "test": "deno test --allow-read --allow-env --no-check",
-    "test:gpt": "deno test gpt/parser.test.ts --allow-read --allow-env --no-check",
-    "test:opus": "deno test opus/parser.test.ts --allow-read --allow-env --no-check",
-    "test:sonnet": "deno test sonnet/parser.test.ts --allow-read --allow-env --no-check",
-    "bench": "deno bench --allow-read --allow-env --no-check",
-    "bench:gpt": "deno bench gpt/parser.test.ts --allow-read --allow-env --no-check",
-    "bench:opus": "deno bench opus/parser.test.ts --allow-read --allow-env --no-check",
-    "bench:sonnet": "deno bench sonnet/parser.test.ts --allow-read --allow-env --no-check"
-  },
-  "bench": {
-    "include": [
-      "**/*.test.ts"
-    ]
+    "test": "deno test parser.test.ts --allow-read --allow-env --no-check",
+    "test:gpt": "deno test parser.test.ts --allow-read --allow-env --no-check --filter gpt",
+    "test:opus": "deno test parser.test.ts --allow-read --allow-env --no-check --filter opus",
+    "test:sonnet": "deno test parser.test.ts --allow-read --allow-env --no-check --filter sonnet",
+    "bench": "deno bench parser.test.ts --allow-read --allow-env --no-check",
+    "bench:gpt": "deno bench parser.test.ts --allow-read --allow-env --no-check --filter gpt",
+    "bench:opus": "deno bench parser.test.ts --allow-read --allow-env --no-check --filter opus",
+    "bench:sonnet": "deno bench parser.test.ts --allow-read --allow-env --no-check --filter sonnet"
   },
   "imports": {
     "@std/assert": "jsr:@std/assert@1"
