@@ -1,6 +1,7 @@
 import { assertEquals, assertThrows } from "@std/assert";
 import { parseJSON as parseGPT } from "./gpt/parser.ts";
 import { parseJSON as parseOpus } from "./opus/parser.ts";
+import { parseJSON as parseSonet } from "./sonnet/parser.ts";
 
 // =============================================================================
 // Parser registry — add new parsers here as they are implemented
@@ -14,13 +15,9 @@ interface ParserEntry {
 
 const parsers: ParserEntry[] = [
   { name: "gpt", fn: parseGPT },
-  { name: "opus", fn: parseOpus}
+  { name: "opus", fn: parseOpus},
+  { name: "sonnet", fn: parseSonet }
 ];
-
-try {
-  const { parseJSON } = await import("./sonnet/parser.ts");
-  parsers.push({ name: "sonnet", fn: parseJSON });
-} catch { /* not yet implemented */ }
 
 // =============================================================================
 // Helpers
