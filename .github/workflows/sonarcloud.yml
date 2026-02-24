@@ -2,9 +2,9 @@ name: SonarCloud Analysis
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
 
 permissions:
   contents: read
@@ -34,6 +34,40 @@ jobs:
         working-directory: json-parser-cmp
         run: |
           deno coverage ./coverage --lcov --output=./coverage.lcov
+
+      - name: Ensure SonarCloud project exists
+        env:
+          SONAR_TOKEN: ${{ secrets.SONARQUBE }}
+        run: |
+          PROJECT_KEY="1322008-2025-3-a-inteligencia-artificial-na-engenharia-de-software_1322008-2025.3-A-final-assignment"
+          ORG="1322008-2025-3-a-inteligencia-artificial-na-engenharia-de-software"
+          PROJECT_NAME="JSON Parser Comparison — LLMs"
+
+          # Check if project already exists
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -u "${SONAR_TOKEN}:" \
+            "https://sonarcloud.io/api/projects/search?organization=${ORG}&projects=${PROJECT_KEY}")
+
+          if [ "$HTTP_STATUS" = "200" ]; then
+            FOUND=$(curl -s -u "${SONAR_TOKEN}:" \
+              "https://sonarcloud.io/api/projects/search?organization=${ORG}&projects=${PROJECT_KEY}" \
+              | python3 -c "import sys,json; print(json.load(sys.stdin)['paging']['total'])")
+
+            if [ "$FOUND" = "0" ]; then
+              echo "Project not found — creating..."
+              curl -s -u "${SONAR_TOKEN}:" \
+                -X POST "https://sonarcloud.io/api/projects/create" \
+                -d "name=${PROJECT_NAME}" \
+                -d "organization=${ORG}" \
+                -d "project=${PROJECT_KEY}" \
+                --fail
+              echo "Project created successfully."
+            else
+              echo "Project already exists — skipping creation."
+            fi
+          else
+            echo "::warning::Could not query SonarCloud API (HTTP ${HTTP_STATUS}). Proceeding with scan anyway."
+          fi
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v5
