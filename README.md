@@ -1,6 +1,8 @@
-# 1322008-2025.3-A — Trabalho Final: IA na Engenharia de Software
+# 1322008-2025.3-A - Trabalho Final: IA na Engenharia de Software
 
-Repositório do trabalho final da disciplina **Inteligência Artificial na Engenharia de Software** (1322008-2025.3-A) do Departamento de Ciência da Computação — UFJF.
+Repositório do trabalho final da disciplina **1322008-2025.3-A - INTELIGÊNCIA ARTIFICIAL NA ENGENHARIA DE SOFTWARE - DEPTO - CIÊNCIA DA COMPUTAÇÃO** — UFJF.
+
+**Repositório:** <https://github.com/carneirofc/1322008-2025.3-A-final-assignment.git>
 
 **Autor:** Claudio Ferreira Carneiro
 
