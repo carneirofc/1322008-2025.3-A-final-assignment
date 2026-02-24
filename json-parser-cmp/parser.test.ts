@@ -1,5 +1,6 @@
 import { assertEquals, assertThrows } from "@std/assert";
 import { parseJSON as parseGPT } from "./gpt/parser.ts";
+import { parseJSON as parseOpus } from "./opus/parser.ts";
 
 // =============================================================================
 // Parser registry — add new parsers here as they are implemented
@@ -13,13 +14,8 @@ interface ParserEntry {
 
 const parsers: ParserEntry[] = [
   { name: "gpt", fn: parseGPT },
+  { name: "opus", fn: parseOpus}
 ];
-
-// Dynamically load opus and sonnet parsers if they exist
-try {
-  const { parseJSON } = await import("./opus/parser.ts");
-  parsers.push({ name: "opus", fn: parseJSON });
-} catch { /* not yet implemented */ }
 
 try {
   const { parseJSON } = await import("./sonnet/parser.ts");
